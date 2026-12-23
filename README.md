@@ -172,3 +172,18 @@ Taşınabilir CLI/Studio kopyalarını kanonik uygulama kaynaklarından yeniden 
 ## Lisans
 
 [MIT](./LICENSE) — Copyright (c) 2026 Ergin Kaplan, Ergin Lab
+
+
+## Empirical validation bridge
+
+\`scripts/export-validation.mjs\` calls the canonical TypeScript engine in \`src/lib/mycel/index.ts\` and validates measurement payloads through its own \`parseLabImport\` contract.
+
+Input is JSONL: one JSON object per specimen, with \`sample_id\`, \`measurement_id\`, ISO \`measured_at\`, \`instrument\`, \`protocol\`, \`split\` (\`train\`, \`validation\`, \`test\`), a valid MycelForge \`brief\`, and a \`measurements\` object. Supported properties: \`compressiveMPa\`, \`densityKgM3\`, \`lambdaWmK\`, \`waterGPerG\`, \`sorptionMgPerG\`.
+
+\`\`\`bash
+node --experimental-strip-types scripts/export-validation.mjs measurements.jsonl mycelforge-validation.csv
+\`\`\`
+
+The exporter writes model-vs-measurement pairs with specimen, instrument, protocol, model-version, formulation, timestamp and split metadata. Predictions are generated **before** the same specimen measurement is passed to the import validator; the held-out target is never used to calibrate the prediction being scored. Keep test specimens out of any calibration/training process.
+
+The exporter requires traceable measurement metadata and labels rows as \`measured\`. Do not use simulated batch draws as laboratory truth: \`simulateBatch\` remains a Monte Carlo simulation. This adapter exports measurements supplied by the operator; it does not create or certify laboratory evidence.
