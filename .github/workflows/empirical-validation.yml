@@ -1,0 +1,32 @@
+name: MycelForge empirical validation bridge
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "src/lib/mycel/**"
+      - "scripts/export-validation*"
+      - ".github/workflows/empirical-validation.yml"
+  pull_request:
+    paths:
+      - "src/lib/mycel/**"
+      - "scripts/export-validation*"
+      - ".github/workflows/empirical-validation.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - run: npm ci
+      - name: Test MycelForge model engine
+        run: npm run test:mycel
+      - name: Test laboratory export adapter
+        run: node --experimental-strip-types --test scripts/export-validation.test.mjs
