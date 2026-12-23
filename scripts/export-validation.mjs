@@ -25,7 +25,7 @@ async function main() {
     for (const key of ["sample_id","measurement_id","measured_at","instrument","protocol","brief","measurements","split"]) {
       if (record[key] === undefined || record[key] === null || record[key] === "") throw new Error("Line " + (index+1) + ": missing " + key);
     }
-    if (!["train","validation","test"].includes(record.split)) throw new Error("Line " + (index+1) + ": invalid split");
+    if (record.provenance !== "measured") throw new Error("Line " + (index+1) + ": provenance must be measured");\n    if (!["train","validation","test"].includes(record.split)) throw new Error("Line " + (index+1) + ": invalid split");
     const found = Object.keys(properties).filter(key => record.measurements[key] !== undefined);
     if (!found.length) throw new Error("Line " + (index+1) + ": no supported measured properties");
     for (const key of found) {
@@ -41,7 +41,7 @@ async function main() {
     for (const property of found) {
       const [predictionKey, unit] = properties[property];
       rows.push({sample_id:record.sample_id,property,predicted:formulation.prediction[predictionKey],
-        measured:record.measurements[property],unit,provenance:"measured",split:record.split,
+        measured:record.measurements[property],unit,provenance:record.provenance,split:record.split,
         measurement_id:record.measurement_id,measured_at:record.measured_at,instrument:record.instrument,
         protocol:record.protocol,model_version:formulation.modelVersion,formulation_id:formulation.id});
     }
