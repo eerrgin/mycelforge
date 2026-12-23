@@ -22,10 +22,11 @@ async function main() {
   for (const [index, line] of source.split(/\r?\n/).entries()) {
     if (!line.trim()) continue;
     const record = JSON.parse(line);
-    for (const key of ["sample_id","measurement_id","measured_at","instrument","protocol","brief","measurements","split"]) {
+    for (const key of ["sample_id","measurement_id","measured_at","instrument","protocol","brief","measurements","split","provenance"]) {
       if (record[key] === undefined || record[key] === null || record[key] === "") throw new Error("Line " + (index+1) + ": missing " + key);
     }
-    if (record.provenance !== "measured") throw new Error("Line " + (index+1) + ": provenance must be measured");\n    if (!["train","validation","test"].includes(record.split)) throw new Error("Line " + (index+1) + ": invalid split");
+    if (record.provenance !== "measured") throw new Error("Line " + (index+1) + ": provenance must be measured");
+    if (!["train","validation","test"].includes(record.split)) throw new Error("Line " + (index+1) + ": invalid split");
     const found = Object.keys(properties).filter(key => record.measurements[key] !== undefined);
     if (!found.length) throw new Error("Line " + (index+1) + ": no supported measured properties");
     for (const key of found) {
@@ -37,7 +38,7 @@ async function main() {
     const formulation = generated.result.primary;
     const imported = parseLabImport(record.measurements, formulation, record.measured_at);
     if (!imported.ok) throw new Error("Line " + (index+1) + ": lab import rejected: " + imported.error);
-    // Score the model's pre-measurement prediction; never calibrate on the same held-out target.
+    // Score the pre-measurement prediction; never calibrate on the same held-out target.
     for (const property of found) {
       const [predictionKey, unit] = properties[property];
       rows.push({sample_id:record.sample_id,property,predicted:formulation.prediction[predictionKey],
