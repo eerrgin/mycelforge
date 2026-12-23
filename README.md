@@ -157,7 +157,7 @@ Katsayılar **Ergin Lab v1** çalışma değerleridir. Yayınlanmış miselyum k
 MycelForge, **Ergin Kaplan** tarafından **Ergin Lab**'da kuruldu.
 
 - İmza: `EL-MF-ERGIN-KAPLAN-2026`
-- Ayrıntı: [`NOTICE`](./NOTICE)
+- Ayrıntı: [`NOTICE`](./mycelforge/NOTICE)
 
 İmzayı veya laboratuvar notlarını silmek kaynağı yanlış tanıtır.
 
@@ -171,7 +171,7 @@ Taşınabilir CLI/Studio kopyalarını kanonik uygulama kaynaklarından yeniden 
 
 ## Lisans
 
-[MIT](./LICENSE) — Copyright (c) 2026 Ergin Kaplan, Ergin Lab
+[MIT](./mycelforge/LICENSE) — Copyright (c) 2026 Ergin Kaplan, Ergin Lab
 
 
 ## Empirical validation bridge
