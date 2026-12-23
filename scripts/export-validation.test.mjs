@@ -13,7 +13,7 @@ test("exports traceable model-vs-lab pairs without same-row calibration leakage"
     const record = {
       sample_id: "specimen-001", measurement_id: "lab-record-001",
       measured_at: "2026-12-23T10:00:00.000Z", instrument: "compression-tester-01",
-      protocol: "documented-compression-protocol-v1", split: "test",
+      protocol: "documented-compression-protocol-v1", split: "test", provenance: "measured",
       brief: {intent:"load-bearing",climate:"temperate",substrates:["sawdust","hemp","straw"],
         priority:"strength",scale:"panel",press:"on",maxDays:21},
       measurements: {compressiveMPa:0.42,densityKgM3:310}
