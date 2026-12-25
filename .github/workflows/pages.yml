@@ -10,6 +10,7 @@ on:
       - "vite.config.pages.ts"
       - "package.json"
       - "package-lock.json"
+      - ".grok/**"
       - "mycelforge/**"
       - ".github/workflows/pages.yml"
   workflow_dispatch:
@@ -45,6 +46,12 @@ jobs:
 
       - name: Run MycelForge engine tests
         run: npm run test:mycel
+
+      - name: Run repository tests
+        run: npm test
+
+      - name: Type-check the application
+        run: npm run typecheck
 
       - name: Smoke-test CLI output
         run: npm run forge -- --json
